@@ -1,0 +1,49 @@
+[project]
+name = "dema-python-bom"
+version = "0.1.0"
+description = "Bill of Materials for DEMA Python projects — centralized dependency version management"
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: Implementation :: CPython"
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+prefect = ["prefect==3.6.18"]
+otel = [
+    "opentelemetry-distro>=0.59b0",
+    "opentelemetry-exporter-otlp>=1.38.0",
+    "opentelemetry-sdk",
+    "opentelemetry-api",
+    "opentelemetry-instrumentation-system-metrics",
+]
+pydantic = ["pydantic>=2.0.0"]
+jwt = ["pyjwt>=2.8.0"]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/dema_python_bom/__init__.py"
+
+[project.urls]
+Documentation = "https://github.com/demaai/dema-python-bom#readme"
+Issues = "https://github.com/demaai/dema-python-bom/issues"
+Source = "https://github.com/demaai/dema-python-bom"
+
+[[tool.uv.index]]
+name = "dema-nexus"
+url = "https://nexus.internal.production.dema.ai/dema-python-bom"
+publish-url = "https://nexus.internal.production.dema.ai/repository/pypi-hosted/"
+explicit = true
