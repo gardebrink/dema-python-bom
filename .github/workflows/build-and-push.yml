@@ -11,6 +11,20 @@ permissions:
   contents: read
 
 jobs:
-  publish_to_nexus:
-    secrets: inherit
-    uses: demaai/github-workflows/.github/workflows/uv-build-and-publish-pypi.yaml@main
+  check-aws-identity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install AWS CLI
+        run: |
+          curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+          unzip awscliv2.zip
+          sudo ./aws/install
+
+      - name: Print AWS identity (if credentials exist)
+        run: |
+          echo "Checking AWS identity..."
+          aws sts get-caller-identity || echo "No AWS credentials available"
